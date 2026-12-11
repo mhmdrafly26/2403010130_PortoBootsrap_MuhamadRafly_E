@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhamad Rafly | Back End Developer Portfolio</title>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --bg-primary: #0b0f19;
+            --bg-secondary: #111827;
+            --bg-card: #161f32;
+            --accent-primary: #10b981; /* Emerald Green */
+            --accent-secondary: #3b82f6; /* Tech Blue */
+            --text-muted-custom: #94a3b8;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 76px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Navbar Styling */
+        .navbar-custom {
+            background-color: rgba(11, 15, 25, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #cbd5e1 !important;
+            transition: color 0.2s ease;
+            padding: 0.5rem 1rem !important;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-primary) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            padding: 7.5rem 0 5.5rem;
+            background: radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
+                        radial-gradient(circle at 15% 75%, rgba(59, 130, 246, 0.12) 0%, transparent 45%);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .badge-status {
+            background-color: rgba(16, 185, 129, 0.12);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            font-weight: 500;
+        }
+
+        .pulse-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            margin-right: 8px;
+            box-shadow: 0 0 0 rgba(16, 185, 129, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Terminal Window Card in Hero */
+        .terminal-window {
+            background-color: #0d1322;
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+        }
+
+        .terminal-header {
+            background-color: #161f32;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot-red { width: 12px; height: 12px; border-radius: 50%; background-color: #ef4444; }
+        .dot-yellow { width: 12px; height: 12px; border-radius: 50%; background-color: #f59e0b; }
+        .dot-green { width: 12px; height: 12px; border-radius: 50%; background-color: #10b981; }
+
+        /* Buttons */
+        .btn-emerald {
+            background-color: var(--accent-primary);
+            color: #062118;
+            font-weight: 600;
+            border: none;
+            transition: all 0.25s ease;
+        }
+
+        .btn-emerald:hover {
+            background-color: #059669;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-outline-light-custom {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #f8fafc;
+            font-weight: 500;
+            transition: all 0.25s ease;
+        }
+
+        .btn-outline-light-custom:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: #ffffff;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Section General */
+        .section-padding {
+            padding: 5.5rem 0;
+        }
+
+        .bg-section-alt {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .section-subtitle {
+            color: var(--accent-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* Feature Cards */
+        .feature-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 2rem;
+            height: 100%;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(16, 185, 129, 0.45);
+            box-shadow: 0 18px 30px -10px rgba(0, 0, 0, 0.45);
+        }
+
+        .icon-box {
+            width: 54px;
+            height: 54px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.25rem;
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--accent-primary);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+
+        /* About Section */
+        .tech-pill {
+            background-color: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-family: 'JetBrains Mono', monospace;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .tech-pill:hover {
+            border-color: var(--accent-primary);
+            color: #34d399;
+        }
+
+        .stat-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 1.25rem;
+        }
+
+        /* Portfolio Cards */
+        .portfolio-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .portfolio-banner {
+            height: 165px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .banner-1 { background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%); }
+        .banner-2 { background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); }
+        .banner-3 { background: linear-gradient(135deg, #312e81 0%, #0f172a 100%); }
+
+        .tech-badge {
+            background-color: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #93c5fd;
+            font-size: 0.75rem;
+            padding: 0.3rem 0.65rem;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Testimonial Cards */
+        .testimonial-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 2rem;
+            height: 100%;
+            position: relative;
+        }
+
+        .avatar-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        .footer-section {
+            background-color: #070a12;
+            border-top: 1px solid var(--border-subtle);
+            padding: 4rem 0 2rem;
+        }
+
+        .social-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: #cbd5e1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .social-btn:hover {
+            background-color: var(--accent-primary);
+            color: #062118;
+            border-color: var(--accent-primary);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="90">
+
+    <!-- =====================================================================
+         a. NAVBAR - Navigasi di bagian paling atas
+    ====================================================================== -->
+    <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
+                <span class="bg-success bg-opacity-25 text-success px-2 py-1 rounded font-mono fs-6">&lt;/&gt;</span>
+                <span>Muhamad<span class="text-success">Rafly</span></span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#hero">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Keunggulan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">Tentang Saya</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#portfolio">Portofolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Testimoni</a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-emerald btn-sm px-3 py-2 rounded-3" href="#footer">
+                            <i class="bi bi-send-fill me-1"></i> Hubungi Saya
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =====================================================================
+         b. HERO SECTION - Pesan utama dan tombol ajakan
+    ====================================================================== -->
+    <header id="hero" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+                <!-- Pesan Utama & CTA -->
+                <div class="col-lg-6">
+                    <div class="d-inline-flex align-items-center badge-status px-3 py-2 rounded-pill mb-4">
+                        <span class="pulse-dot"></span>
+                        <span>Tersedia untuk Proyek & Kolaborasi Back End</span>
+                    </div>
+                    <h1 class="display-4 fw-bold lh-sm mb-3">
+                        Halo, Saya <span class="text-gradient">Muhamad Rafly</span><br>
+                        Back End Developer
+                    </h1>
+                    <p class="lead text-secondary mb-4" style="color: #94a3b8 !important;">
+                        Merancang dan membangun arsitektur server yang tangguh, RESTful &amp; GraphQL API berkecepatan tinggi, serta manajemen database yang aman dan skalabel untuk mendukung pertumbuhan aplikasi modern.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#portfolio" class="btn btn-emerald btn-lg px-4 py-3 rounded-3">
+                            <i class="bi bi-folder2-open me-2"></i>Lihat Portofolio
+                        </a>
+                        <a href="#about" class="btn btn-outline-light-custom btn-lg px-4 py-3 rounded-3">
+                            <i class="bi bi-person-badge me-2"></i>Tentang Saya
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Visual Terminal / API Endpoint -->
+                <div class="col-lg-6">
+                    <div class="terminal-window">
+                        <div class="terminal-header justify-content-between">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="dot-red"></span>
+                                <span class="dot-yellow"></span>
+                                <span class="dot-green"></span>
+                                <span class="font-mono text-secondary small ms-2">rafly@server:~/api-gateway</span>
+                            </div>
+                            <span class="badge bg-success bg-opacity-25 text-success font-mono">200 OK</span>
+                        </div>
+                        <div class="p-4 font-mono small" style="line-height: 1.7;">
+                            <div class="text-secondary mb-2">$ curl -X GET https://api.muhamadrafly.dev/v1/profile</div>
+                            <div class="text-info">{</div>
+                            <div class="ps-3">
+                                <span class="text-light">"developer"</span>: <span class="text-warning">"Muhamad Rafly"</span>,<br>
+                                <span class="text-light">"role"</span>: <span class="text-warning">"Back End Developer"</span>,<br>
+                                <span class="text-light">"focus"</span>: [<span class="text-success">"Scalable API"</span>, <span class="text-success">"Microservices"</span>, <span class="text-success">"Database Design"</span>],<br>
+                                <span class="text-light">"stack"</span>: [<span class="text-info">"Node.js"</span>, <span class="text-info">"Go"</span>, <span class="text-info">"Laravel"</span>, <span class="text-info">"PostgreSQL"</span>, <span class="text-info">"Redis"</span>],<br>
+                                <span class="text-light">"uptime"</span>: <span class="text-warning">"99.98%"</span>,<br>
+                                <span class="text-light">"status"</span>: <span class="text-success">"Ready to deploy production-grade systems"</span>
+                            </div>
+                            <div class="text-info">}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         c. FEATURE SECTION - Ringkasan keunggulan
+    ====================================================================== -->
+    <section id="features" class="section-padding">
+        <div class="container">
+            <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+                <p class="section-subtitle mb-2">Keunggulan Utama</p>
+                <h2 class="fw-bold display-6 mb-3">Solusi Back End Andal &amp; Terukur</h2>
+                <p class="text-secondary">
+                    Fokus pada performa sisi server, integritas data, dan kemudahan integrasi dengan berbagai platform front-end maupun mobile.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Feature 1 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <i class="bi bi-hdd-network"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">RESTful &amp; GraphQL API</h5>
+                        <p class="text-secondary small mb-0">
+                            Perancangan endpoint API yang bersih, terdokumentasi rapi (Swagger/OpenAPI), dan responsif untuk kebutuhan web maupun aplikasi mobile.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <i class="bi bi-database-check"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Optimasi Database</h5>
+                        <p class="text-secondary small mb-0">
+                            Pemodelan skema relasional &amp; NoSQL, indexing query tingkat lanjut, serta implementasi caching Redis untuk latensi milidetik.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <i class="bi bi-shield-lock"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Keamanan &amp; Autentikasi</h5>
+                        <p class="text-secondary small mb-0">
+                            Implementasi JWT, OAuth2, Role-Based Access Control (RBAC), enkripsi data sensitif, serta mitigasi celah keamanan OWASP.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <i class="bi bi-boxes"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Cloud &amp; Deployment</h5>
+                        <p class="text-secondary small mb-0">
+                            Kontainerisasi aplikasi menggunakan Docker, otomatisasi CI/CD pipeline, dan manajemen server Linux agar siap menangani trafik tinggi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         d. ABOUT SECTION - Informasi singkat tentang profil & keahlian
+    ====================================================================== -->
+    <section id="about" class="section-padding bg-section-alt">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+                <div class="col-lg-5">
+                    <div class="p-4 rounded-4 border border-secondary border-opacity-25" style="background-color: #161f32;">
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <div class="rounded-4 bg-success bg-opacity-25 text-success d-flex align-items-center justify-content-center fw-bold fs-2" style="width: 72px; height: 72px;">
+                                MR
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-1">Muhamad Rafly</h4>
+                                <span class="text-success font-mono small">Back End Software Engineer</span>
+                            </div>
+                        </div>
+                        <p class="text-secondary small mb-4">
+                            "Bagi saya, kode back end yang baik bukan hanya kode yang berjalan tanpa error, melainkan kode yang mudah dipelihara, aman, dan tetap cepat saat pengguna bertumbuh 10x lipat."
+                        </p>
+                        <div class="row g-3 text-center">
+                            <div class="col-4">
+                                <div class="stat-box">
+                                    <h4 class="fw-bold text-success mb-0">3+</h4>
+                                    <small class="text-secondary">Tahun Pengalaman</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-box">
+                                    <h4 class="fw-bold text-primary mb-0">25+</h4>
+                                    <small class="text-secondary">API &amp; Sistem</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-box">
+                                    <h4 class="fw-bold text-warning mb-0">99.9%</h4>
+                                    <small class="text-secondary">Server Uptime</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7 ps-lg-5">
+                    <p class="section-subtitle mb-2">Tentang Saya</p>
+                    <h2 class="fw-bold display-6 mb-3">Membangun Fondasi Logika di Balik Layar Aplikasi</h2>
+                    <p class="text-secondary mb-3">
+                        Saya adalah seorang <strong>Back End Developer</strong> yang berdedikasi dalam membangun logika bisnis, arsitektur mikroservis, dan integrasi sistem pihak ketiga (payment gateway, notifikasi real-time, dan layanan cloud).
+                    </p>
+                    <p class="text-secondary mb-4">
+                        Terbiasa bekerja kolaboratif bersama tim Front End, UI/UX Designer, dan DevOps menggunakan metodologi Agile/Scrum serta prinsip <em>Clean Architecture</em>.
+                    </p>
+
+                    <h6 class="fw-semibold text-light mb-3">Teknologi &amp; Tools Andalan:</h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="tech-pill"><i class="bi bi-filetype-js text-warning"></i> Node.js / Express</span>
+                        <span class="tech-pill"><i class="bi bi-cpu text-info"></i> Golang (Gin/Fiber)</span>
+                        <span class="tech-pill"><i class="bi bi-filetype-php text-primary"></i> PHP / Laravel</span>
+                        <span class="tech-pill"><i class="bi bi-database text-success"></i> PostgreSQL</span>
+                        <span class="tech-pill"><i class="bi bi-database-fill text-warning"></i> MySQL</span>
+                        <span class="tech-pill"><i class="bi bi-lightning-charge text-danger"></i> Redis</span>
+                        <span class="tech-pill"><i class="bi bi-box-seam text-info"></i> Docker</span>
+                        <span class="tech-pill"><i class="bi bi-git text-danger"></i> Git &amp; CI/CD</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         e. PORTFOLIO SECTION - Daftar proyek dalam bentuk card
+    ====================================================================== -->
+    <section id="portfolio" class="section-padding">
+        <div class="container">
+            <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+                <p class="section-subtitle mb-2">Portofolio Proyek</p>
+                <h2 class="fw-bold display-6 mb-3">Karya &amp; Arsitektur Sistem Pilihan</h2>
+                <p class="text-secondary">
+                    Beberapa proyek pengembangan API, sistem pembayaran, dan manajemen data skala produksi yang telah saya kerjakan.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Project Card 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="portfolio-card">
+                        <div class="portfolio-banner banner-1">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-dark bg-opacity-75 text-success font-mono">Fintech API</span>
+                                <i class="bi bi-wallet2 fs-3 text-success"></i>
+                            </div>
+                            <h5 class="fw-bold text-white mb-0">PayFlow Payment Gateway Service</h5>
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <p class="text-secondary small mb-3">
+                                Layanan pemrosesan transaksi multi-kanal dengan sistem webhook otomatis, idempotency key untuk mencegah transaksi ganda, dan rekonsiliasi saldo real-time.
+                            </p>
+                            <div class="d-flex flex-wrap gap-2 mb-4">
+                                <span class="tech-badge">Golang</span>
+                                <span class="tech-badge">PostgreSQL</span>
+                                <span class="tech-badge">Redis</span>
+                                <span class="tech-badge">RabbitMQ</span>
+                            </div>
+                            <div class="mt-auto d-flex gap-2">
+                                <button class="btn btn-outline-light btn-sm w-100 rounded-3" data-bs-toggle="modal" data-bs-target="#projectModal1">
+                                    <i class="bi bi-diagram-3 me-1"></i> Detail Arsitektur
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="portfolio-card">
+                        <div class="portfolio-banner banner-2">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-dark bg-opacity-75 text-info font-mono">E-Commerce Core</span>
+                                <i class="bi bi-cart-check fs-3 text-info"></i>
+                            </div>
+                            <h5 class="fw-bold text-white mb-0">NusaMart Inventory &amp; Order Engine</h5>
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <p class="text-secondary small mb-3">
+                                Back end manajemen stok gudang multi-cabang dengan mekanisme distributed lock saat flash sale, integrasi kurir logistik, dan analitik penjualan harian.
+                            </p>
+                            <div class="d-flex flex-wrap gap-2 mb-4">
+                                <span class="tech-badge">Node.js</span>
+                                <span class="tech-badge">NestJS</span>
+                                <span class="tech-badge">MySQL</span>
+                                <span class="tech-badge">Docker</span>
+                            </div>
+                            <div class="mt-auto d-flex gap-2">
+                                <button class="btn btn-outline-light btn-sm w-100 rounded-3" data-bs-toggle="modal" data-bs-target="#projectModal2">
+                                    <i class="bi bi-diagram-3 me-1"></i> Detail Arsitektur
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="portfolio-card">
+                        <div class="portfolio-banner banner-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-dark bg-opacity-75 text-warning font-mono">SaaS &amp; Auth</span>
+                                <i class="bi bi-shield-check fs-3 text-warning"></i>
+                            </div>
+                            <h5 class="fw-bold text-white mb-0">Sentinel SSO &amp; Audit Log Platform</h5>
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <p class="text-secondary small mb-3">
+                                Layanan Single Sign-On (OAuth2/OIDC) terpusat untuk ekosistem aplikasi internal perusahaan lengkap dengan pencatatan jejak aktivitas pengguna (audit trail).
+                            </p>
+                            <div class="d-flex flex-wrap gap-2 mb-4">
+                                <span class="tech-badge">Laravel</span>
+                                <span class="tech-badge">PostgreSQL</span>
+                                <span class="tech-badge">JWT</span>
+                                <span class="tech-badge">Nginx</span>
+                            </div>
+                            <div class="mt-auto d-flex gap-2">
+                                <button class="btn btn-outline-light btn-sm w-100 rounded-3" data-bs-toggle="modal" data-bs-target="#projectModal3">
+                                    <i class="bi bi-diagram-3 me-1"></i> Detail Arsitektur
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         f. TESTIMONIAL SECTION - Ulasan pengguna / rekan kerja
+    ====================================================================== -->
+    <section id="testimonials" class="section-padding bg-section-alt">
+        <div class="container">
+            <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+                <p class="section-subtitle mb-2">Testimoni</p>
+                <h2 class="fw-bold display-6 mb-3">Ulasan Rekan Tim &amp; Klien</h2>
+                <p class="text-secondary">
+                    Pengalaman kolaborasi dari para Front End Developer, Product Manager, dan pemilik bisnis yang bekerja bersama saya.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Testimonial 1 -->
+                <div class="col-md-4">
+                    <div class="testimonial-card d-flex flex-column">
+                        <div class="text-warning mb-3">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="text-secondary small flex-grow-1 mb-4">
+                            "Dokumentasi API yang dibuat Muhamad Rafly sangat jelas dan konsisten. Proses integrasi di sisi front end berjalan jauh lebih cepat tanpa banyak revisi payload."
+                        </p>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="avatar-circle bg-primary bg-opacity-25 text-primary">AD</div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Angga Maulana</h6>
+                                <small class="text-secondary">Lead Front End Developer</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="col-md-4">
+                    <div class="testimonial-card d-flex flex-column">
+                        <div class="text-warning mb-3">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="text-secondary small flex-grow-1 mb-4">
+                            "Saat trafik aplikasi kami melonjak tajam di masa promo, arsitektur caching dan optimasi database yang dirancang Rafly menjaga server tetap stabil tanpa downtime."
+                        </p>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="avatar-circle bg-success bg-opacity-25 text-success">BP</div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Azka Purnama</h6>
+                                <small class="text-secondary">Product Manager, NusaMart</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="col-md-4">
+                    <div class="testimonial-card d-flex flex-column">
+                        <div class="text-warning mb-3">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="text-secondary small flex-grow-1 mb-4">
+                            "Komunikatif, teliti soal keamanan data, dan selalu memberikan saran arsitektur terbaik sebelum mulai menulis kode. Sangat direkomendasikan!"
+                        </p>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="avatar-circle bg-warning bg-opacity-25 text-warning">RH</div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Naufal Yulian</h6>
+                                <small class="text-secondary">CTO, Karya Digital Nusantara</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         g. FOOTER - Tautan dan informasi penutup
+    ====================================================================== -->
+    <footer id="footer" class="footer-section">
+        <div class="container">
+            <div class="row gy-4 justify-content-between pb-4 border-bottom border-secondary border-opacity-25">
+                <div class="col-lg-5">
+                    <a class="navbar-brand d-inline-flex align-items-center gap-2 fs-4 text-white mb-3" href="#hero">
+                        <span class="bg-success bg-opacity-25 text-success px-2 py-1 rounded font-mono fs-6">&lt;/&gt;</span>
+                        <span>Muhamad<span class="text-success">Rafly</span></span>
+                    </a>
+                    <p class="text-secondary small mb-4">
+                        Back End Developer yang berfokus pada pengembangan API yang skalabel, arsitektur database yang efisien, dan keandalan infrastruktur server. Mari diskusikan kebutuhan sistem Anda!
+                    </p>
+                    <div class="d-flex gap-2">
+                        <a href="https://github.com" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub">
+                            <i class="bi bi-github fs-5"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn">
+                            <i class="bi bi-linkedin fs-5"></i>
+                        </a>
+                        <a href="mailto:muhamad.rafly@example.com" class="social-btn" aria-label="Email">
+                            <i class="bi bi-envelope-fill fs-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <h6 class="fw-bold text-white mb-3">Navigasi Cepat</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="#hero" class="text-secondary text-decoration-none">Beranda</a></li>
+                        <li><a href="#features" class="text-secondary text-decoration-none">Keunggulan</a></li>
+                        <li><a href="#about" class="text-secondary text-decoration-none">Tentang Saya</a></li>
+                        <li><a href="#portfolio" class="text-secondary text-decoration-none">Portofolio</a></li>
+                        <li><a href="#testimonials" class="text-secondary text-decoration-none">Testimoni</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <h6 class="fw-bold text-white mb-3">Informasi Kontak</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small text-secondary">
+                        <li><i class="bi bi-geo-alt text-success me-2"></i>Jawa Barat, Indonesia</li>
+                        <li><i class="bi bi-envelope text-success me-2"></i>rafly.backend@dev.id</li>
+                        <li><i class="bi bi-clock text-success me-2"></i>Senin - Jumat, 09:00 - 17:00 WIB</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-4 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-secondary">
+                <div>&copy; 2026 <strong>Muhamad Rafly</strong>. Hak Cipta Dilindungi.</div>
+                <div>Dibangun dengan <span class="text-success fw-semibold">Bootstrap 5</span> &amp; Clean Code.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODALS DETAIL PORTOFOLIO
+    ====================================================================== -->
+    <!-- Modal 1 -->
+    <div class="modal fade" id="projectModal1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark border border-secondary border-opacity-25">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <h5 class="modal-title fw-bold">PayFlow Payment Gateway Service</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-secondary small">
+                    <p><strong class="text-white">Tantangan:</strong> Menangani ratusan callback pembayaran per detik tanpa kehilangan data maupun duplikasi saldo.</p>
+                    <p><strong class="text-white">Solusi Teknis:</strong> Menggunakan message broker RabbitMQ untuk antrean asinkron, PostgreSQL dengan transaksi ACID, serta Redis untuk pengecekan Idempotency Key dalam hitungan milidetik.</p>
+                    <p class="mb-0"><strong class="text-white">Hasil:</strong> Waktu respons rata-rata API di bawah 45ms dengan tingkat keberhasilan pemrosesan 99.99%.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2 -->
+    <div class="modal fade" id="projectModal2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark border border-secondary border-opacity-25">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <h5 class="modal-title fw-bold">NusaMart Inventory &amp; Order Engine</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-secondary small">
+                    <p><strong class="text-white">Tantangan:</strong> Mencegah kondisi <em>overselling</em> (stok minus) ketika ribuan pengguna melakukan checkout secara bersamaan.</p>
+                    <p><strong class="text-white">Solusi Teknis:</strong> Menerapkan Redis Distributed Lock (Redlock) dan optimasi indeks komposit pada MySQL.</p>
+                    <p class="mb-0"><strong class="text-white">Hasil:</strong> Akurasi stok 100% selama event kampanye belanja besar berlangsung.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3 -->
+    <div class="modal fade" id="projectModal3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark border border-secondary border-opacity-25">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <h5 class="modal-title fw-bold">Sentinel SSO &amp; Audit Log Platform</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-secondary small">
+                    <p><strong class="text-white">Tantangan:</strong> Menyatukan sistem login dari 6 aplikasi internal yang terpisah dengan hak akses berbeda-beda.</p>
+                    <p><strong class="text-white">Solusi Teknis:</strong> Membangun server OAuth2 dengan rotasi Refresh Token otomatis dan sistem RBAC granular berbasis Laravel &amp; PostgreSQL.</p>
+                    <p class="mb-0"><strong class="text-white">Hasil:</strong> Proses onboarding karyawan baru menjadi 5x lebih cepat dan aman.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
